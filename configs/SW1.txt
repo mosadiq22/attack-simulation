@@ -1,0 +1,63 @@
+enable
+
+configure terminal
+
+hostname SW1
+
+!
+!========================
+! VLAN
+!========================
+
+vlan 10
+name USER
+
+vlan 20
+name SERVER
+
+vlan 30
+name ATTACKER
+
+!
+!========================
+! ACCESS PORTS
+!========================
+
+interface range fa0/1-2
+
+switchport mode access
+
+switchport access vlan 10
+
+exit
+
+interface fa0/3
+
+switchport mode access
+
+switchport access vlan 20
+
+exit
+
+interface fa0/4
+
+switchport mode access
+
+switchport access vlan 30
+
+exit
+
+!
+!========================
+! TRUNK
+!========================
+
+interface g0/1
+
+switchport mode trunk
+
+switchport trunk allowed vlan 10,20,30
+
+end
+
+copy running-config startup-config

@@ -1,0 +1,57 @@
+enable
+
+configure terminal
+
+hostname R1
+
+!
+!========================
+! ROUTER ON A STICK
+!========================
+
+interface g0/0
+no shutdown
+
+interface g0/0.10
+encapsulation dot1Q 10
+ip address 192.168.10.1 255.255.255.0
+
+interface g0/0.20
+encapsulation dot1Q 20
+ip address 192.168.20.1 255.255.255.0
+
+interface g0/0.30
+encapsulation dot1Q 30
+ip address 192.168.30.1 255.255.255.0
+
+!
+!========================
+! DHCP
+!========================
+
+ip dhcp excluded-address 192.168.10.1
+
+ip dhcp pool USERS
+
+network 192.168.10.0 255.255.255.0
+
+default-router 192.168.10.1
+
+dns-server 8.8.8.8
+
+!
+!========================
+! BLOCK ATTACKER
+!========================
+
+access-list 100 deny ip 192.168.30.0 0.0.0.255 192.168.20.0 0.0.0.255
+
+access-list 100 permit ip any any
+
+interface g0/0.30
+
+ip access-group 100 in
+
+end
+
+copy running-config startup-config
